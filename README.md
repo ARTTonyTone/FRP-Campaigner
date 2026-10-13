@@ -2,6 +2,8 @@
 
 A personal tabletop GM workspace for campaigns, characters, relationships, and a manually controlled game timeline. Built with React, TypeScript, Vite, Bun, native IndexedDB/SVG/media APIs, and `fflate` for portable backups.
 
+Live site: **https://arttonytone.github.io/FRP-Campaigner/**
+
 ## Run locally
 
 Requires Bun and Node.js 20.19+ or 22.12+ (developed with Bun 1.4.2 and Node 24).
@@ -19,7 +21,7 @@ bun run build
 bun run preview
 ```
 
-Production files are generated in `dist/`. Delivery is local; hosting and cloud synchronization are outside this version.
+Production files are generated in `dist/`. Every push to `main` also runs the tests, builds with the repository base path, and deploys the result to GitHub Pages. Cloud data synchronization remains outside this version.
 
 ## Using the workspace
 

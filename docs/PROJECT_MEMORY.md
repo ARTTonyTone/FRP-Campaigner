@@ -2,10 +2,10 @@
 
 ## Current state
 
-- FRP Campaigner is a working personal, browser-local GM tool. The approved first version is implemented; delivery remains local with no deployment or Git publication.
+- FRP Campaigner is a working personal, browser-local GM tool published at `https://arttonytone.github.io/FRP-Campaigner/` through GitHub Pages.
 - Stack: React + TypeScript + Vite, Bun (`bun.lock`), native CSS/SVG/IndexedDB/media APIs, and `fflate` ZIP backups. Node 24 and Bun 1.4.2 were available during implementation.
 - Commands: `bun run dev`, `typecheck`, `test`, `build`, `preview`, and `test:e2e`. Development and production preview both use `http://127.0.0.1:5173` with strict port selection; run one at a time.
-- Hash routes cover the campaign library, each campaign's characters/timeline, and settings. No credentials, accounts, server API, or cloud persistence.
+- Hash routes cover the campaign library, each campaign's characters/timeline, and settings. No credentials, accounts, server API, or cloud persistence. `.github/workflows/deploy-pages.yml` tests, builds with the Pages base path, and deploys each push to `main`.
 
 ## Durable decisions
 
