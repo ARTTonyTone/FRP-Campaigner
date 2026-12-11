@@ -7,6 +7,7 @@ import CampaignsPage from './features/campaigns/CampaignsPage';
 import SettingsPage from './features/settings/SettingsPage';
 import CharactersPage from './features/characters/CharactersPage';
 import TimelinePage from './features/timeline/TimelinePage';
+import DicePanel from './features/dice/DicePanel';
 import { AssetImage, Icon } from './components/ui';
 
 export default function App() {
@@ -23,7 +24,7 @@ export default function App() {
   if(loadError)return <main className="startup-error"><Icon name="shield" size={40}/><h1>Your workspace couldn’t open</h1><p role="alert">{loadError}</p><button className="button primary" onClick={()=>void reload().catch(e=>setLoadError(errorMessage(e)))}>Try again</button></main>;
   if(!workspace)return <main className="startup-error"><Icon name="book" size={40}/><p>Opening your storybook…</p></main>;
   const value:AppStore={...workspace,saveCampaign,removeCampaign,saveSettings,reload,notify:setToast,clipboard,setClipboard};
-  return <AppContext.Provider value={value}><WorkspaceShell workspace={workspace}/>{toast&&<div className="toast" role="status"><Icon name="spark" size={18}/>{toast}<button className="icon-button" aria-label="Dismiss notification" onClick={()=>setToast('')}><Icon name="close" size={16}/></button></div>}</AppContext.Provider>;
+  return <AppContext.Provider value={value}><WorkspaceShell workspace={workspace}/><DicePanel onStorageError={setToast}/>{toast&&<div className="toast" role="status"><Icon name="spark" size={18}/>{toast}<button className="icon-button" aria-label="Dismiss notification" onClick={()=>setToast('')}><Icon name="close" size={16}/></button></div>}</AppContext.Provider>;
 }
 
 function WorkspaceShell({workspace}:{workspace:Workspace}) {
