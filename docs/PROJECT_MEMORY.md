@@ -16,9 +16,12 @@
 - Event, Music, Weather, Custom cards support unscheduled/scheduled placement and drag/edit rescheduling. Overlapping cards occupy separate rows. Characters and timeline inspectors become dialogs on narrow screens.
 - Uploaded audio and visible YouTube video/playlist playback use one controller. Spotify is a manual link only. Leaving the timeline stops playback. Autoplay/network/provider errors have retry controls.
 - ZIP format version 1 contains all workspace metadata and referenced media. Restore validates before confirmation and atomically replaces storage. Limits: 15 MB/50 MP image, 100 MB audio, 250 MB backup. See README for details.
+- Dice roller (issue #1, v1): global panel mounted in `App.tsx` and kept across navigation. Pure roll logic in `src/features/dice/roll.ts` uses crypto rejection sampling. Roll history is global and unlimited, and it lives in localStorage key `frp-campaigner.dice-history`. History is deliberately outside IndexedDB and ZIP backups. The tray, modifier and position are in memory only. Advantage/disadvantage and character-linked rolls are out of scope.
 - Deferred: cloud sync, shared campaigns, connected music libraries, combat automation, custom calendars, and installed/offline PWA behavior.
 
 ## Verification
+
+- 2026-12-12 (dice roller): typecheck, `bun run test` (28 tests), build, and `bun run test:e2e` all passed: 10 passed and 1 skipped (the optional live YouTube check). The run included `tests/dice.spec.ts`, which covers desktop and 390×844 keyboard flows.
 
 - 2026-10-13: `bun run typecheck`, `bun run test` (19 tests), and `bun run build` passed.
 - `CHECK_YOUTUBE=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/home/arttonytone/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome bun run test:e2e` passed all 9 scenarios, including live YouTube playback, actual uploaded-audio progression, independent copies, clickable/keyboard relationships, media-inclusive ZIP restore in a fresh context, corrupt/aborted restore preservation, failed-save recovery, theme inheritance, and mobile inspectors.

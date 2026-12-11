@@ -5,6 +5,7 @@ export function Icon({ name, size = 20, ...props }: { name: string; size?: numbe
   const paths: Record<string, ReactNode> = {
     book: <><path d="M4 4h6c2 0 2 1 2 2v15c0-2-2-3-4-3H4zM20 4h-6c-2 0-2 1-2 2v15c0-2 2-3 4-3h4z" /></>,
     plus: <path d="M12 5v14M5 12h14" />,
+    minus: <path d="M5 12h14" />,
     close: <path d="m6 6 12 12M18 6 6 18" />,
     arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
     back: <path d="M19 12H5m6-6-6 6 6 6" />,
